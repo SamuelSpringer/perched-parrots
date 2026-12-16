@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      MC_VERSION: "26.3"
+      LOADER_VERSION: "0.20.1"
+      INSTALLER_VERSION: "1.1.2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      # Download a Fabric server and start it once without accepting the EULA. That fetches
+      # the game classes and libraries that build.sh compiles against, then the server exits.
+      - name: Prepare Fabric server
+        run: |
+          mkdir -p fabric-server && cd fabric-server
+          curl -fsSL -o fabric-server.jar \
+            "https://meta.fabricmc.net/v2/versions/loader/$MC_VERSION/$LOADER_VERSION/$INSTALLER_VERSION/server/jar"
+          timeout 600 java -jar fabric-server.jar nogui || true
+          test -f "versions/$MC_VERSION/server-$MC_VERSION.jar"
+
+      - name: Build jar
+        run: ./build.sh fabric-server
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: perched-parrots
+          path: build/*.jar
+
+      - name: Attach jar to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" build/*.jar --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/*.jar --title "Perched Parrots $GITHUB_REF_NAME" --generate-notes
+          fi

@@ -19,6 +19,14 @@ It only needs to be installed on the server. Players don't need it.
 
 Override the tag in a data pack at `data/perched_parrots/tags/damage_type/drops_shoulder_entities.json`. Use `"replace": true` to replace the list instead of adding to it.
 
+## Installing
+
+1. Download `perched-parrots-<version>.jar` from the [latest release](https://github.com/SamuelSpringer/perched-parrots/releases/latest).
+2. Drop it into your server's `mods` folder.
+3. Restart the server.
+
+That's it. Players don't need to install anything.
+
 ## Requirements
 
 - Minecraft 26.3
@@ -27,7 +35,9 @@ Override the tag in a data pack at `data/perched_parrots/tags/damage_type/drops_
 
 Fabric API is not required.
 
-## Building
+## Building from source
+
+You only need this if you want to change the code. Releases are built automatically by GitHub Actions.
 
 Minecraft 26.x is unobfuscated, so the mod compiles directly against the game's classes. `build.sh` builds the jar with `javac`, using a Fabric 26.3 server that has been started once:
 
