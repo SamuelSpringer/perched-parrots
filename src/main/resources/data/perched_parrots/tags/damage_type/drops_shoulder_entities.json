@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:cramming",
+    "minecraft:drown",
+    "minecraft:falling_anvil",
+    "minecraft:falling_block",
+    "minecraft:falling_stalactite",
+    "minecraft:fly_into_wall",
+    "minecraft:freeze",
+    "minecraft:in_fire",
+    "minecraft:in_wall",
+    "minecraft:lava",
+    "minecraft:lightning_bolt",
+    "minecraft:on_fire",
+    "minecraft:out_of_world",
+    "minecraft:sonic_boom",
+    "minecraft:starve",
+    "#minecraft:is_explosion"
+  ]
+}

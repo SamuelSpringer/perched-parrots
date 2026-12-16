@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "perched_parrots",
+  "version": "1.0.0+26.3",
+  "name": "Perched Parrots",
+  "description": "Parrots stay on your shoulders. Sneak and jump to drop them, or dive fully under water. Only damage types in #perched_parrots:drops_shoulder_entities knock them off. Server-side only. Made with the help of Claude (AI).",
+  "authors": ["SamuelSpringer"],
+  "contributors": ["Claude (AI assistant by Anthropic)"],
+  "contact": {
+    "sources": "https://github.com/SamuelSpringer/perched-parrots",
+    "issues": "https://github.com/SamuelSpringer/perched-parrots/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["perched_parrots.mixins.json"],
+  "depends": { "fabricloader": ">=0.17.0", "minecraft": "~26.3", "java": ">=25" }
+}
